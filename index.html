@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seth Archer — Tools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* Subtle animated gradient background */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 0%, rgba(88, 80, 236, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(236, 72, 153, 0.1), transparent);
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 80px 24px 60px;
+        }
+
+        header {
+            margin-bottom: 56px;
+        }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            color: #888;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .projects {
+            display: grid;
+            gap: 12px;
+        }
+
+        .project {
+            position: relative;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.25s ease;
+            overflow: hidden;
+        }
+
+        .project::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .project:nth-child(7n+1)::before { background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.05)); }
+        .project:nth-child(7n+2)::before { background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(244, 114, 182, 0.05)); }
+        .project:nth-child(7n+3)::before { background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(74, 222, 128, 0.05)); }
+        .project:nth-child(7n+4)::before { background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(96, 165, 250, 0.05)); }
+        .project:nth-child(7n+5)::before { background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.05)); }
+        .project:nth-child(7n+6)::before { background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(248, 113, 113, 0.05)); }
+        .project:nth-child(7n+7)::before { background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(45, 212, 191, 0.05)); }
+
+        .project:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .project:hover::before {
+            opacity: 1;
+        }
+
+        .project-info {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #aaa;
+        }
+
+        .project:nth-child(7n+1) .project-tag { background: rgba(99, 102, 241, 0.15); color: rgb(165, 162, 255); }
+        .project:nth-child(7n+2) .project-tag { background: rgba(236, 72, 153, 0.15); color: rgb(244, 140, 186); }
+        .project:nth-child(7n+3) .project-tag { background: rgba(34, 197, 94, 0.15); color: rgb(100, 220, 140); }
+        .project:nth-child(7n+4) .project-tag { background: rgba(59, 130, 246, 0.15); color: rgb(130, 175, 255); }
+        .project:nth-child(7n+5) .project-tag { background: rgba(245, 158, 11, 0.15); color: rgb(250, 190, 80); }
+        .project:nth-child(7n+6) .project-tag { background: rgba(239, 68, 68, 0.15); color: rgb(255, 130, 130); }
+        .project:nth-child(7n+7) .project-tag { background: rgba(20, 184, 166, 0.15); color: rgb(80, 220, 200); }
+
+        .project-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: #f0f0f0;
+        }
+
+        .project-desc {
+            color: #888;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .arrow {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .arrow svg {
+            width: 16px;
+            height: 16px;
+            stroke: #666;
+            transition: stroke 0.25s, transform 0.25s;
+        }
+
+        .project:hover .arrow {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .project:hover .arrow svg {
+            stroke: #ccc;
+            transform: translateX(2px);
+        }
+
+        footer {
+            margin-top: 56px;
+            text-align: center;
+            color: #444;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 520px) {
+            .page { padding: 48px 16px 40px; }
+            header h1 { font-size: 2rem; }
+            .project { padding: 20px; }
+            .project-name { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="page">
+        <header>
+            <h1>Newsroom Tools</h1>
+            <p>Browser-based tools for graphics, photos, and newsroom workflows.</p>
+        </header>
+
+        <div class="projects" id="projects"></div>
+
+        <footer>
+            <p>Built by Seth Archer</p>
+        </footer>
+    </div>
+
+    <script>
+    /*
+     * ============================================================
+     * PROJECT CONFIG — add new projects here
+     * ============================================================
+     * Each entry needs:
+     *   name  — display name
+     *   desc  — short description
+     *   url   — live GitHub Pages (or other) URL
+     *   tag   — short category label (e.g. "photo", "social", "embed")
+     * ============================================================
+     */
+    const projects = [
+        {
+            name: "Compounding Graphics Generator",
+            desc: "Create compounding photo graphics with three scaled versions of an image.",
+            url: "https://sethparcher.github.io/compounding-graphics-generator/",
+            tag: "photo"
+        },
+        {
+            name: "Diptych Creator",
+            desc: "Combine two photos side-by-side into a single diptych image.",
+            url: "https://sethparcher.github.io/diptych/",
+            tag: "photo"
+        },
+        {
+            name: "Greenwash Photo Tool",
+            desc: "Apply a green-tinted wash effect to photos.",
+            url: "https://sethparcher.github.io/greenwash/",
+            tag: "photo"
+        },
+        {
+            name: "Image Frame Tool",
+            desc: "Add customizable frames and borders around images.",
+            url: "https://sethparcher.github.io/imageframes/",
+            tag: "photo"
+        },
+        {
+            name: "Poll Buttons",
+            desc: "Generate embeddable poll button graphics for MarketWatch stories.",
+            url: "https://sethparcher.github.io/mwpollbuttons/",
+            tag: "embed"
+        },
+        {
+            name: "Social Graphics Generator",
+            desc: "Generate social media graphics from news article URLs using Open Graph metadata.",
+            url: "#", // TODO: deploy to GitHub Pages and update URL
+            tag: "social"
+        },
+        {
+            name: "Text Graphics Generator",
+            desc: "Create branded text-based graphics for social media and web.",
+            url: "https://sethparcher.github.io/textgraphics/",
+            tag: "social"
+        }
+    ];
+
+    // Render projects
+    const container = document.getElementById("projects");
+    const arrowSVG = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"/></svg>`;
+
+    projects.forEach(p => {
+        const a = document.createElement("a");
+        a.className = "project";
+        a.href = p.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.innerHTML = `
+            <div class="project-info">
+                <span class="project-tag">${p.tag}</span>
+                <div class="project-name">${p.name}</div>
+                <div class="project-desc">${p.desc}</div>
+            </div>
+            <span class="arrow">${arrowSVG}</span>
+        `;
+        container.appendChild(a);
+    });
+    </script>
+</body>
+</html>
